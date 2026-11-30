@@ -18,7 +18,7 @@ BaselineOfWinit >> baseline: spec [
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:main/src' ];
 			baseline: 'BeaconCore' with: [
-				spec repository: 'github://feenkcom/pharo-beacon:main/src' ].
+				spec repository: 'github://feenkcom/beacon-st:main/src' ].
 		spec package: 'Winit' with: [
 				spec requires: #('GToolkitBoxer' 'Fenster' 'BeaconCore'). ]. ].
 ]
