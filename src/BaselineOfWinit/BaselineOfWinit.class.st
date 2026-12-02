@@ -14,13 +14,13 @@ BaselineOfWinit >> baseline: spec [
 		spec postLoadDoIt: #'postLoadWinit:'.
 		spec
 			baseline: 'GToolkitBoxer' with: [
-				spec repository: 'github://feenkcom/gtoolkit-boxer:v0.8.61/boxer-bindings' ].
+				spec repository: 'github://feenkcom/gtoolkit-boxer:v0.8.62/boxer-bindings' ].
 		spec
 			baseline: 'Fenster' with: [
 				spec repository: 'github://feenkcom/fenster:v0.8.25/src' ].
 		spec
 			baseline: 'BeaconCore' with: [
-				spec repository: 'github://feenkcom/pharo-beacon:v0.5.128/src' ].
+				spec repository: 'github://feenkcom/beacon-st:v0.5.129/src' ].
 
 		spec package: 'Winit' with: [
 			spec requires: #(#GToolkitBoxer #Fenster #BeaconCore) ].
