@@ -66,13 +66,13 @@ RustWindowingLibrary class >> preferencesGroup [
 { #category : #settings }
 RustWindowingLibrary class >> preferencesOn: aBuilder [
 	<systemsettings>
-	(aBuilder group: #Glutin)
-		label: 'Glutin';
-		description: 'Glutin settings';
+	(aBuilder group: #Winit)
+		label: 'Winit';
+		description: 'Winit settings';
 		parent: self preferencesGroup;
 		with: [
 			(aBuilder range: #mouseWheelScrollSpeed)
-				parent: #Glutin;
+				parent: #Winit;
 				order: 1;
 				label: 'Scroll wheel speed';
 				description: 'Specify mouse wheel scroll speed factor for Glutin windows';
