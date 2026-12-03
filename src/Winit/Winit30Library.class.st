@@ -51,3 +51,9 @@ Winit30Library >> unix64LibraryName [
 Winit30Library >> win32LibraryName [
 	^ FFIWindowsLibraryFinder findLibrary: 'Winit30.dll'
 ]
+
+{ #category : #'private - string box' }
+Winit30Library >> primStringHandleFromString: aString [
+	"Boxer's byte-array entry expects a trailing zero outside the UTF-8 payload."
+	^ self primStringHandleFromByteArray: (aString utf8Encoded copyWith: 0)
+]

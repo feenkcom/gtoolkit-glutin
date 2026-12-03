@@ -15,8 +15,7 @@ GlutinMappedEvent class >> eventType [
 GlutinMappedEvent class >> fromHandle: aHandle [
 	| event |
 	event := self new.
-	event readFromHandle: aHandle.
-	self primRelease: aHandle.
+	[ event readFromHandle: aHandle ] ensure: [ self primRelease: aHandle ].
 	^ event
 ]
 
