@@ -124,19 +124,22 @@ Winit30ApplicationHandle >> tryPollEvent: aBlock [
 	| outerHandle eventType windowId eventPtr eventClass event |
 
 	outerHandle := self primTryPopEvent.
-	outerHandle isNull
+	(outerHandle isNil or: [ outerHandle isNull ])
 		ifTrue: [ ^ false ].
 
 	eventType := WinitEventType fromInteger: (self primWindowEventGetType: outerHandle).
 	eventType = WinitEventType Unknown
 		ifTrue: [
 			self primReleaseWindowEvent: outerHandle.
-			^ false ].
+			^ true ].
 
+	eventClass := RustWindowingBaseEvent eventMap at: eventType ifAbsent: [
+		self primReleaseWindowEvent: outerHandle.
+		aBlock cull: GlutinUnknownEvent new.
+		^ true ].
 	windowId := self primWindowEventGetWindowId: outerHandle.
+	"The native call consumes the outer event. The mapped class releases its payload."
 	eventPtr := self primWindowEventGetEventPtr: outerHandle.
-
-	eventClass := RustWindowingBaseEvent eventMap at: eventType ifAbsent: [ GlutinUnknownEvent ].
 
 	event := eventClass fromHandle: eventPtr.
 	event isWindowEvent

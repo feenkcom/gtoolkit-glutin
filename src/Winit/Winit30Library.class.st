@@ -32,6 +32,12 @@ Winit30Library >> primInitEnvLogger [
 	^ self ffiCall: #(void winit_init_logger())
 ]
 
+{ #category : #'private - string box' }
+Winit30Library >> primStringHandleFromString: aString [
+	"Boxer's byte-array entry expects a trailing zero outside the UTF-8 payload."
+	^ self primStringHandleFromByteArray: (aString utf8Encoded copyWith: 0)
+]
+
 { #category : #'private - ffi' }
 Winit30Library >> primTest [
 	^ self ffiCall: #(bool winit_test())

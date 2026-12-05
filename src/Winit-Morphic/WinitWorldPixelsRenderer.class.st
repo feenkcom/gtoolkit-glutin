@@ -12,7 +12,7 @@ Class {
 WinitWorldPixelsRenderer class >> isApplicableFor: aWorld [
 	^ WinitLibrary uniqueInstance hasModule and: [
 		PixelsLibrary uniqueInstance hasModule and: [
-			Winit isSupported and: [
+			Winit30 isSupported and: [
 				RustWindowingEventFetcher default eventLoop isWinit ] ] ]
 ]
 

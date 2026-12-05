@@ -9,21 +9,24 @@ Class {
 
 { #category : #accessing }
 RustWindowingBaseEvent class >> eventMap [
+	EventTypeMap ifNil: [ self initializeEventTypeMap ].
 	^ EventTypeMap
 ]
 
 { #category : #initialization }
 RustWindowingBaseEvent class >> initialize [
-	self initializeEventTypeMap
+	EventTypeMap := nil
 ]
 
 { #category : #initialization }
 RustWindowingBaseEvent class >> initializeEventTypeMap [
 	<script: 'self initializeEventTypeMap'>
 
-	EventTypeMap := Dictionary new.
+	| map |
+	map := Dictionary new.
 	GlutinMappedEvent allSubclassesDo: [ :cls |
 		| eventType |
 		eventType := cls eventType.
-		eventType ifNotNil: [ EventTypeMap at: eventType put: cls ] ]
+		eventType ifNotNil: [ map at: eventType put: cls ] ].
+	EventTypeMap := map
 ]
